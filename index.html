@@ -345,7 +345,6 @@ let started=false;
 function enter(){ $("gate").classList.add("hide"); $("app").classList.remove("hide"); if(!started){started=true;init();} }
 function tryPw(){ if($("pw").value.trim().toLowerCase()===PASSWORD.toLowerCase()){try{sessionStorage.setItem("ok","1")}catch(e){} enter();} else $("pwerr").textContent="Hmm, that’s not it. Try again!"; }
 $("pwgo").onclick=tryPw; $("pw").onkeydown=e=>{if(e.key==="Enter")tryPw()};
-try{ if(sessionStorage.getItem("ok")==="1") enter(); }catch(e){}
 
 function init(){
   document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
@@ -440,4 +439,6 @@ function startDb(){
   if(FORM_URL) $("formlink").href=FORM_URL; else $("formlink").style.display="none";
   load(); setInterval(load,120000);
 }
+// auto-enter for returning visitors (must run after everything above is defined)
+try{ if(sessionStorage.getItem("ok")==="1") enter(); }catch(e){}
 </script></body></html>
