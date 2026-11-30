@@ -12,11 +12,11 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Sans 3",system-ui,sans-serif}
 h1,h2,h3,.nav button,.go,.cd b{font-family:"Cormorant Garamond",Georgia,serif}
-.hero{background:linear-gradient(var(--sky1),var(--sky2));text-align:center;padding:2.8rem 1rem 0;overflow:hidden}
+.hero{background:linear-gradient(var(--sky1),var(--sky2));text-align:center;padding:1.2rem 1rem 0;overflow:hidden}
 .hero small{letter-spacing:.3em;text-transform:uppercase;color:var(--lake);font-size:.8rem;font-weight:600}
-.hero h1{margin:.3rem 0;font-size:clamp(2.4rem,8vw,4rem);font-weight:600;color:var(--pine);line-height:1.1}
-.hero p{margin:.2rem 0 0;font-size:1.15rem;color:var(--ink)}
-.hero svg{display:block;width:100%;height:auto;margin-top:1.2rem}
+.hero h1{margin:.1rem 0;font-size:clamp(1.9rem,6vw,2.8rem);font-weight:600;color:var(--pine);line-height:1.1}
+.hero p{margin:0;font-size:1.05rem;color:var(--ink)}
+.hero svg{display:block;width:100%;height:56px;margin-top:.6rem}
 .nav{display:flex;gap:1.6rem;justify-content:center;flex-wrap:wrap;margin:0 1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
 .nav button{border:0;border-bottom:2px solid transparent;background:none;color:var(--mut);padding:.2rem .1rem;font-size:1.3rem;font-weight:600;cursor:pointer}
 .nav button.on{color:var(--pine);border-color:var(--rust)}
@@ -41,7 +41,8 @@ input{width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius
 #gate{max-width:380px;margin:20vh auto;text-align:center}#gate .go{margin-top:.8rem}
 .hide{display:none}
 .tw{overflow-x:auto;margin:1rem 0}
-table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+#t-stay .tw{position:relative;left:50%;transform:translateX(-50%);width:min(1080px,calc(100vw - 2rem))}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:.95rem}
 th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-family:"Cormorant Garamond",Georgia,serif;color:var(--pine);font-size:1.1rem}
 .opt{padding:0;overflow:hidden}
@@ -308,7 +309,7 @@ a.go{display:inline-block;text-decoration:none;margin-top:1rem}
 
 <section id="t-stay" class="hide">
   <div class="card"><h2>Location Options</h2>
-    <p class="mut">Four contenders so far, all in the Poconos or the Catskills foothills. We’re 15 adults and 7 kids (22 people) for five nights, July 22–27. Details are taken from each listing and can change, so check the links before booking.</p></div>
+    <p class="mut">Four contenders so far, all in the Poconos or the Catskills foothills. We’re 15 adults and 7 kids (22 people) for five nights, July 22–27. Details are taken from each listing and can change, so check the links before booking. Prices are the nightly quotes for our dates. Totals and per-person figures are simple math (nightly rate × nights ÷ 22 people) and may not include taxes, cleaning fees or deposits.</p></div>
   <div class="tw"><table id="cmp"></table></div>
   <div id="opts"></div>
 </section>
@@ -395,32 +396,37 @@ async function load(){
 const OPTS=[
 {n:"The Pump House Inn",loc:"Canadensis (Barrett Township), PA · Poconos",img:"https://a0.muscache.com/im/pictures/hosting/Hosting-1718253330363038528/original/96ab01a5-18c1-432b-8a2b-06786bd04f57.jpeg?im_w=720",
  url:"https://www.airbnb.co.uk/rooms/1718253330363038528?check_in=2027-07-22&check_out=2027-07-27&adults=15&children=7",src:"Airbnb",
- br:"14 bedrooms",sl:"22 overnight max",water:"Hot tub, no pool. Near Skytop Lodge’s lake and Promised Land State Park",price:"Not shown. Check listing",rate:"4.67 (6 reviews)",
+ br:"14 bedrooms",sl:"22 overnight max",water:"Hot tub, no pool. Near Skytop Lodge’s lake and Promised Land State Park",price:"$2,613/night · about $13,066 for 5 nights · about $594 per person",rate:"4.67 (6 reviews)",
  hi:["Historic 1842 estate, 5,300 sq ft on 3.5 acres","Tavern room with wood-burning fireplace, game room with pool table","7-person hot tub and outdoor fire pit","Dining table seats 20+, big commercial-style kitchen","Minutes from Skytop Lodge: lake, hiking, golf"],
  kn:["Our group is exactly 22, which is the overnight maximum","Old and creaky by the host’s own description, not hotel polish","Minimum age 21, but families with children are fine","$699 refundable deposit or $39 damage waiver","No washer or dryer. Parking for 15 cars, no RVs. Dogs $75 each"]},
 {n:"La Anna Woodland House",loc:"South Sterling (La Anna), PA · Poconos",img:"https://a0.muscache.com/im/pictures/hosting/Hosting-1471053333301379583/original/a84ae7f9-c446-4ba8-b3f3-23e286caf78f.jpeg?im_w=720",
  url:"https://www.airbnb.co.uk/rooms/1471053333301379583?check_in=2027-07-22&check_out=2027-07-27&adults=15&children=7",src:"Airbnb",
- br:"11 bedrooms",sl:"20 beds. Confirm max guests",water:"No pool or hot tub listed. Lakes and streams in the surrounding area",price:"Not shown. Check listing",rate:"4.83 (6 reviews), Guest favourite",
+ br:"11 bedrooms",sl:"20 beds. Confirm max guests",water:"No pool or hot tub listed. Lakes and streams in the surrounding area",price:"$1,829/night · about $9,145 for 5 nights · about $416 per person",rate:"4.83 (6 reviews), Guest favourite",
  hi:["Wooded Pocono retreat with a cozy fireplace","Game room with pool table, foosball and ping pong","Fully stocked kitchen with stove, oven and grill","Superhost, 4.83 stars with perfect scores for cleanliness and value","Pets allowed"],
  kn:["Only 3 bathrooms for 11 bedrooms, which is tight for 22 people","Max guest count isn’t stated on the page, so ask the host","No parties or events, and no groups where everyone is 30 or under. Families are welcome","Bears are active in the area: secure food and trash and supervise kids","No fireworks, no parking on the grass or outside the property"]},
 {n:"Twin Ponds Estate",loc:"Narrowsburg, NY · Catskills foothills",img:"https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NDYzMTg3NjQ%3D/original/67b0a453-a857-4c52-8831-0a86031e906d.png?im_w=720",
  url:"https://www.airbnb.co.uk/rooms/46318764?check_in=2027-07-22&check_out=2027-07-27&adults=15&children=7",src:"Airbnb",
- br:"13 bedrooms",sl:"Sleeps 23–26",water:"Indoor heated saltwater pool, hot tub, sauna, 2 stocked fishing ponds. Delaware River rafting 2 min away",price:"Not shown. Check listing",rate:"4.86 (106 reviews)",
+ br:"13 bedrooms",sl:"Sleeps 23–26",water:"Indoor heated saltwater pool, hot tub, sauna, 2 stocked fishing ponds. Delaware River rafting 2 min away",price:"$3,658/night · about $18,290 for 5 nights · about $831 per person",rate:"4.86 (106 reviews)",
  hi:["33 private acres with a nature trail and two fishing ponds","Indoor pool and hot tub open year-round","Game room with pool table, bar and ping pong, plus a big sunroom","Fire pit overlooking the pond, mountain views","Landers River Trips 2 min, Tusten Mountain hiking 3 min, Bethel Woods 15 min"],
  kn:["Minimum age 23, no parties or events","Washer/dryer and linens included. Bring pool towels and toiletries","House-trained pets allowed","Entire property is private to the group, no neighbors","Highest-reviewed of the four"]},
 {n:"Hilltop Mansion",loc:"Beach Lake, PA · northern Poconos, on the Delaware",img:"https://www.stayathilltop.com/images/mansion-hero-still.jpg",
  url:"https://www.stayathilltop.com/mansion",src:"stayathilltop.com",
- br:"11 bedrooms",sl:"Sleeps 26 (up to 36)",water:"Outdoor saltwater pool (May 15 to Oct 1), indoor hot tub, sauna. Delaware River 5 min away",price:"From $2,999 a night (up to $6,000). Check dates",rate:"Direct booking",
+ br:"11 bedrooms",sl:"Sleeps 26 (up to 36)",water:"Outdoor saltwater pool (May 15 to Oct 1), indoor hot tub, sauna. Delaware River 5 min away",price:"About $5,000/night, but only Tuesday to Tuesday (July 20–27, 7 nights) · about $35,000 total, which works out like $7,000/night for our 5 nights · about $1,591 per person",rate:"Direct booking",
  hi:["Private mansion on a 130-acre hill with 5 miles of walking trails","38-seat theater, arcade, billiards, air hockey and game consoles","Dining room seats 32, two kitchens","Narrowsburg 2.5 miles away, Lake Wallenpaupack 14.5 miles","Can add the Farmhouse or Lodge on the same hill for overflow"],
- kn:["Five nights at the lowest rate is about $15,000 before taxes and fees, and summer rates may be higher","No refunds once booked. 2-night minimum","Renter must be 25+. Families with children of any age are welcome","Pool heating is extra ($400 per propane tank). Dogs $250 each","Check-in 3 pm, check-out 11 am. Bring pool towels, coffee and supplies"]}
+ kn:["Our dates don’t fit: the booking would have to run Tuesday July 20 to Tuesday July 27 (7 nights)","No refunds once booked. 2-night minimum","Renter must be 25+. Families with children of any age are welcome","Pool heating is extra ($400 per propane tank). Dogs $250 each","Check-in 3 pm, check-out 11 am. Bring pool towels, coffee and supplies"]}
 ];
 const DO={
 "The Pump House Inn":["Skytop Lodge: 75-acre lake, nearly 30 miles of hiking trails, golf and an adventure center with zip-lining and ropes courses","Promised Land State Park: hiking, biking and boating","Paradise Trout Preserve, Pennsylvania’s first licensed trout hatchery (1902)","Buck Hill Golf Course","Pocono breweries and restaurants","Farther afield in the Poconos: Bushkill Falls and Camelback Mountain’s summer adventure park"],
 "La Anna Woodland House":["Lake Wallenpaupack: swimming, boating, fishing and scenic boat tours","Costa’s Family Fun Park in Hawley: water slides, bumper boats and mini golf","Downtown Hawley: shops, restaurants and Wallenpaupack Brewing Company’s beer garden","Harmony in the Woods outdoor amphitheater for summer shows","Claws ‘N’ Paws Wild Animal Park","Check drive times from the house, since the exact address is only given after booking"],
 "Twin Ponds Estate":["Landers River Trips: rafting, canoeing and tubing on the Delaware, about 2 min away","Tusten Mountain hiking trail and the Delaware River overlook","Skinner Falls, a swimming spot with pools north of Narrowsburg","Fort Delaware Museum of Colonial History, with costumed interpreters","Narrowsburg’s Main Street shops, galleries and cafes","Bethel Woods Center for the Arts, the 1969 Woodstock site, about 15 min (summer concerts sell out, so check the schedule)","Callicoon, a charming river town about 20 min away","Forestburgh Playhouse for summer musicals"],
 "Hilltop Mansion":["Raft, tube or kayak the Delaware River, 5 min away","Narrowsburg, 2.5 miles: restaurants and shops. Also Honesdale (8 mi), Hawley (9 mi) and Callicoon (12 mi)","Lake Wallenpaupack, 14.5 miles: boating, swimming and fishing","Five miles of private walking trails on the 130-acre hill","Fort Delaware Museum, Skinner Falls and Bethel Woods are all within reach","Local breweries"]};
+const TOP={
+"The Pump House Inn":["Skytop Lodge lake, trails and zip-lining","Promised Land State Park","Golf at Buck Hill"],
+"La Anna Woodland House":["Lake Wallenpaupack boating and swimming","Costa’s Family Fun Park","Hawley shops and brewery"],
+"Twin Ponds Estate":["Delaware River rafting and tubing","Tusten Mountain hiking","Bethel Woods (Woodstock site)"],
+"Hilltop Mansion":["Delaware River rafting and tubing","Narrowsburg shops and restaurants","Lake Wallenpaupack"]};
 function renderStay(){
-  $("cmp").innerHTML="<tr><th>Place</th><th>Bedrooms</th><th>Sleeps</th><th>Water</th><th>Price</th></tr>"+OPTS.map(o=>`<tr><td><b>${esc(o.n)}</b></td><td>${esc(o.br)}</td><td>${esc(o.sl)}</td><td>${esc(o.water)}</td><td>${esc(o.price)}</td></tr>`).join("");
+  $("cmp").innerHTML="<tr><th>Place</th><th>Location</th><th>Bedrooms</th><th>Sleeps</th><th>Water</th><th>Top things to do</th><th>Price</th></tr>"+OPTS.map(o=>`<tr><td><b>${esc(o.n)}</b></td><td>${esc(o.loc)}</td><td>${esc(o.br)}</td><td>${esc(o.sl)}</td><td>${esc(o.water)}</td><td>${(TOP[o.n]||[]).map(x=>"• "+esc(x)).join("<br>")}</td><td>${esc(o.price)}</td></tr>`).join("");
   $("opts").innerHTML=OPTS.map(o=>`<div class="card opt"><img src="${esc(o.img)}" alt="" loading="lazy" onerror="this.style.display='none'"><div class="b">
     <h3>${esc(o.n)}</h3><p class="loc">${esc(o.loc)}</p>
     <div class="stats"><span><b>${esc(o.br)}</b></span><span><b>${esc(o.sl)}</b></span><span>${esc(o.rate)}</span></div>
