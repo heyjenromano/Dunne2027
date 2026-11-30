@@ -59,6 +59,34 @@ a.go{display:inline-block;text-decoration:none;margin-top:1rem}
 .lg li{display:flex;gap:.7rem;align-items:flex-start}
 .num{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--rust);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.9rem;margin-top:.15rem}
 .lg li:last-child .num{background:var(--lake)}
+
+.hint{display:none;text-align:center;font-size:.85rem;margin:.3rem 0 0}
+@media(max-width:600px){
+ body{font-size:16px}
+ .hint{display:block}
+ .nav{gap:1.1rem;flex-wrap:nowrap;margin:0 .5rem}
+ .nav button{font-size:1.1rem;white-space:nowrap}
+ main{padding:0 .75rem 2.5rem}
+ .card{padding:1.1rem 1.1rem;margin:.9rem 0}
+ .card h2{font-size:1.6rem}.card h3{font-size:1.3rem}
+ .cd{flex-wrap:nowrap;gap:.4rem}
+ .cd div{min-width:0;flex:1;padding:.4rem .2rem;font-size:.7rem}
+ .cd b{font-size:1.7rem}
+ .photos{grid-template-columns:repeat(2,1fr)}
+ .opt img{height:190px}
+ .opt .b{padding:1rem 1.1rem 1.3rem}
+ .opt h3{font-size:1.5rem}
+ #t-stay .tw{left:0;transform:none;width:auto}
+ #cmp{min-width:0;font-size:.88rem}
+ #cmp th,#cmp td{padding:.45rem .4rem}
+ #cmp th:nth-child(2),#cmp td:nth-child(2),#cmp th:nth-child(5),#cmp td:nth-child(5),#cmp th:nth-child(6),#cmp td:nth-child(6){display:none}
+ a.go{display:block;text-align:center}
+ .arr dl{grid-template-columns:1fr;gap:0}
+ .arr dt{font-size:.8rem;margin-top:.4rem}
+}
+.badge{display:inline-block;background:#2f4a3f;color:#fff;border:1px solid var(--pine);border-radius:3px;padding:.1rem .6rem;font-size:.85rem;font-weight:600;letter-spacing:.02em}
+.resv{margin:0 0 .7rem;color:var(--ink);font-weight:600}
+.resv .badge{margin-right:.4rem}
 </style></head><body>
 
 <div id="gate" class="card">
@@ -104,7 +132,7 @@ a.go{display:inline-block;text-decoration:none;margin-top:1rem}
     <p><b>Location:</b> Northeast US, exact spot TBD</p>
     <p><b>Who’s coming:</b> 15 adults and 7 kids</p>
   </div>
-  <div class="card"><h3>Where we’re coming from</h3><div class="tw" style="margin:.5rem 0"><svg viewBox="0 0 860 360" role="img" aria-label="Map showing every family travelling to the reunion" style="min-width:760px;width:100%;display:block;font-family:'Source Sans 3',sans-serif">
+  <div class="card"><h3>Where we’re coming from</h3><div class="tw" id="mapwrap" style="margin:.5rem 0"><svg viewBox="0 0 860 360" role="img" aria-label="Map showing every family travelling to the reunion" style="min-width:720px;width:100%;display:block;font-family:'Source Sans 3',sans-serif">
 <rect width="860" height="360" fill="var(--sky1)"/>
 <path d="M64 36 q5 -5 10 0 t10 0" fill="none" stroke="#fff" stroke-width="1.4" opacity=".55"/>
 <path d="M110 82 q5 -5 10 0 t10 0" fill="none" stroke="#fff" stroke-width="1.4" opacity=".55"/>
@@ -302,14 +330,15 @@ a.go{display:inline-block;text-decoration:none;margin-top:1rem}
 <g transform="translate(62 318)" fill="none" stroke="var(--pine)" stroke-width="1.6"><circle r="22"/><path d="M0 -26 L5 0 L0 26 L-5 0Z" fill="var(--pine)"/><path d="M-22 0 H22" /></g><text x="62" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="var(--pine)">N</text>
 <text x="60" y="124" text-anchor="middle" font-size="12" fill="var(--mut)" font-style="italic">Pacific Ocean</text><text x="760" y="205" text-anchor="middle" font-size="12" fill="var(--mut)" font-style="italic">Atlantic Ocean</text>
 <ellipse cx="300" cy="30" rx="26" ry="9" fill="#fff" opacity=".7"/><ellipse cx="316" cy="24" rx="16" ry="9" fill="#fff" opacity=".7"/><ellipse cx="744" cy="100" rx="22" ry="8" fill="#fff" opacity=".6"/>
-</svg></div></div>
+</svg></div>
+<p class="mut hint">Swipe the map sideways to see everyone ↔</p></div>
   <div class="card"><h3>Photos</h3>
     <div class="photos"><div class="ph">Photo coming soon</div><div class="ph">Photo coming soon</div><div class="ph">Photo coming soon</div></div></div>
 </section>
 
 <section id="t-stay" class="hide">
   <div class="card"><h2>Location Options</h2>
-    <p class="mut">Four contenders so far, all in the Poconos or the Catskills foothills. We’re 15 adults and 7 kids (22 people) for five nights, July 22–27. Details are taken from each listing and can change, so check the links before booking. Prices are the nightly quotes for our dates. Totals are simple math (nightly rate × nights) and may not include taxes, cleaning fees or deposits.</p></div>
+    <p class="mut">Two contenders left: one in the Poconos and one in the Catskills foothills. We’re 15 adults and 7 kids (22 people) for five nights, July 22–27. Details are taken from each listing and can change, so check the links before booking. Prices are the nightly quotes for our dates. Totals are simple math (nightly rate × nights) and may not include taxes, cleaning fees or deposits.</p></div>
   <div class="tw"><table id="cmp"></table></div>
   <div id="opts"></div>
 </section>
@@ -351,7 +380,7 @@ function init(){
     document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("on",x===b));
     ["home","stay","arr"].forEach(t=>$("t-"+t).classList.toggle("hide",t!==b.dataset.t));
   });
-  tick(); setInterval(tick,1000); renderStay();
+  tick(); setInterval(tick,1000); renderStay(); (function(){const m=$("mapwrap");if(m&&m.scrollWidth>m.clientWidth)m.scrollLeft=(m.scrollWidth-m.clientWidth)*.95;})();
   startDb();
 }
 function tick(){
@@ -398,36 +427,22 @@ const OPTS=[
  br:"14 bedrooms",sl:"22 overnight max",water:"Hot tub, no pool. Near Skytop Lodge’s lake and Promised Land State Park",price:"$2,613/night · about $13,066 for 5 nights",rate:"4.67 (6 reviews)",
  hi:["Historic 1842 estate, 5,300 sq ft on 3.5 acres","Tavern room with wood-burning fireplace, game room with pool table","7-person hot tub and outdoor fire pit","Dining table seats 20+, big commercial-style kitchen","Minutes from Skytop Lodge: lake, hiking, golf"],
  kn:["Our group is exactly 22, which is the overnight maximum","Old and creaky by the host’s own description, not hotel polish","Minimum age 21, but families with children are fine","$699 refundable deposit or $39 damage waiver","No washer or dryer. Parking for 15 cars, no RVs. Dogs $75 each"]},
-{n:"La Anna Woodland House",loc:"South Sterling (La Anna), PA · Poconos",img:"https://a0.muscache.com/im/pictures/hosting/Hosting-1471053333301379583/original/a84ae7f9-c446-4ba8-b3f3-23e286caf78f.jpeg?im_w=720",
- url:"https://www.airbnb.co.uk/rooms/1471053333301379583?check_in=2027-07-22&check_out=2027-07-27&adults=15&children=7",src:"Airbnb",
- br:"11 bedrooms",sl:"20 beds. Confirm max guests",water:"No pool or hot tub listed. Lakes and streams in the surrounding area",price:"$1,829/night · about $9,145 for 5 nights",rate:"4.83 (6 reviews), Guest favourite",
- hi:["Wooded Pocono retreat with a cozy fireplace","Game room with pool table, foosball and ping pong","Fully stocked kitchen with stove, oven and grill","Superhost, 4.83 stars with perfect scores for cleanliness and value","Pets allowed"],
- kn:["Only 3 bathrooms for 11 bedrooms, which is tight for 22 people","Max guest count isn’t stated on the page, so ask the host","No parties or events, and no groups where everyone is 30 or under. Families are welcome","Bears are active in the area: secure food and trash and supervise kids","No fireworks, no parking on the grass or outside the property"]},
-{n:"Twin Ponds Estate",loc:"Narrowsburg, NY · Catskills foothills",img:"https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NDYzMTg3NjQ%3D/original/67b0a453-a857-4c52-8831-0a86031e906d.png?im_w=720",
+{n:"Twin Ponds Estate",res:"Fully refundable before June 14, 2027",loc:"Narrowsburg, NY · Catskills foothills",img:"https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NDYzMTg3NjQ%3D/original/67b0a453-a857-4c52-8831-0a86031e906d.png?im_w=720",
  url:"https://www.airbnb.co.uk/rooms/46318764?check_in=2027-07-22&check_out=2027-07-27&adults=15&children=7",src:"Airbnb",
  br:"13 bedrooms",sl:"Sleeps 23–26",water:"Indoor heated saltwater pool, hot tub, sauna, 2 stocked fishing ponds. Delaware River rafting 2 min away",price:"$3,658/night · about $18,290 for 5 nights",rate:"4.86 (106 reviews)",
  hi:["33 private acres with a nature trail and two fishing ponds","Indoor pool and hot tub open year-round","Game room with pool table, bar and ping pong, plus a big sunroom","Fire pit overlooking the pond, mountain views","Landers River Trips 2 min, Tusten Mountain hiking 3 min, Bethel Woods 15 min"],
- kn:["Minimum age 23, no parties or events","Washer/dryer and linens included. Bring pool towels and toiletries","House-trained pets allowed","Entire property is private to the group, no neighbors","Highest-reviewed of the four"]},
-{n:"Hilltop Mansion",loc:"Beach Lake, PA · northern Poconos, on the Delaware",img:"https://www.stayathilltop.com/images/mansion-hero-still.jpg",
- url:"https://www.stayathilltop.com/mansion",src:"stayathilltop.com",
- br:"11 bedrooms",sl:"Sleeps 26 (up to 36)",water:"Outdoor saltwater pool (May 15 to Oct 1), indoor hot tub, sauna. Delaware River 5 min away",price:"About $5,000/night, but only Tuesday to Tuesday (July 20–27, 7 nights) · about $35,000 total, which works out like $7,000/night for our 5 nights",rate:"Direct booking",
- hi:["Private mansion on a 130-acre hill with 5 miles of walking trails","38-seat theater, arcade, billiards, air hockey and game consoles","Dining room seats 32, two kitchens","Narrowsburg 2.5 miles away, Lake Wallenpaupack 14.5 miles","Can add the Farmhouse or Lodge on the same hill for overflow"],
- kn:["Our dates don’t fit: the booking would have to run Tuesday July 20 to Tuesday July 27 (7 nights)","No refunds once booked. 2-night minimum","Renter must be 25+. Families with children of any age are welcome","Pool heating is extra ($400 per propane tank). Dogs $250 each","Check-in 3 pm, check-out 11 am. Bring pool towels, coffee and supplies"]}
+ kn:["Minimum age 23, no parties or events","Washer/dryer and linens included. Bring pool towels and toiletries","House-trained pets allowed","Entire property is private to the group, no neighbors","Higher-reviewed of the two (4.86 from 106 reviews)"]}
 ];
 const DO={
 "The Pump House Inn":["Skytop Lodge: 75-acre lake, nearly 30 miles of hiking trails, golf and an adventure center with zip-lining and ropes courses","Promised Land State Park: hiking, biking and boating","Paradise Trout Preserve, Pennsylvania’s first licensed trout hatchery (1902)","Buck Hill Golf Course","Pocono breweries and restaurants","Farther afield in the Poconos: Bushkill Falls and Camelback Mountain’s summer adventure park"],
-"La Anna Woodland House":["Lake Wallenpaupack: swimming, boating, fishing and scenic boat tours","Costa’s Family Fun Park in Hawley: water slides, bumper boats and mini golf","Downtown Hawley: shops, restaurants and Wallenpaupack Brewing Company’s beer garden","Harmony in the Woods outdoor amphitheater for summer shows","Claws ‘N’ Paws Wild Animal Park","Check drive times from the house, since the exact address is only given after booking"],
-"Twin Ponds Estate":["Landers River Trips: rafting, canoeing and tubing on the Delaware, about 2 min away","Tusten Mountain hiking trail and the Delaware River overlook","Skinner Falls, a swimming spot with pools north of Narrowsburg","Fort Delaware Museum of Colonial History, with costumed interpreters","Narrowsburg’s Main Street shops, galleries and cafes","Bethel Woods Center for the Arts, the 1969 Woodstock site, about 15 min (summer concerts sell out, so check the schedule)","Callicoon, a charming river town about 20 min away","Forestburgh Playhouse for summer musicals"],
-"Hilltop Mansion":["Raft, tube or kayak the Delaware River, 5 min away","Narrowsburg, 2.5 miles: restaurants and shops. Also Honesdale (8 mi), Hawley (9 mi) and Callicoon (12 mi)","Lake Wallenpaupack, 14.5 miles: boating, swimming and fishing","Five miles of private walking trails on the 130-acre hill","Fort Delaware Museum, Skinner Falls and Bethel Woods are all within reach","Local breweries"]};
+"Twin Ponds Estate":["Landers River Trips: rafting, canoeing and tubing on the Delaware, about 2 min away","Tusten Mountain hiking trail and the Delaware River overlook","Skinner Falls, a swimming spot with pools north of Narrowsburg","Fort Delaware Museum of Colonial History, with costumed interpreters","Narrowsburg’s Main Street shops, galleries and cafes","Bethel Woods Center for the Arts, the 1969 Woodstock site, about 15 min (summer concerts sell out, so check the schedule)","Callicoon, a charming river town about 20 min away","Forestburgh Playhouse for summer musicals"]};
 const TOP={
 "The Pump House Inn":["Skytop Lodge lake, trails and zip-lining","Promised Land State Park","Golf at Buck Hill"],
-"La Anna Woodland House":["Lake Wallenpaupack boating and swimming","Costa’s Family Fun Park","Hawley shops and brewery"],
-"Twin Ponds Estate":["Delaware River rafting and tubing","Tusten Mountain hiking","Bethel Woods (Woodstock site)"],
-"Hilltop Mansion":["Delaware River rafting and tubing","Narrowsburg shops and restaurants","Lake Wallenpaupack"]};
+"Twin Ponds Estate":["Delaware River rafting and tubing","Tusten Mountain hiking","Bethel Woods (Woodstock site)"]};
 function renderStay(){
-  $("cmp").innerHTML="<tr><th>Place</th><th>Location</th><th>Bedrooms</th><th>Sleeps</th><th>Water</th><th>Top things to do</th><th>Price</th></tr>"+OPTS.map(o=>`<tr><td><b>${esc(o.n)}</b></td><td>${esc(o.loc)}</td><td>${esc(o.br)}</td><td>${esc(o.sl)}</td><td>${esc(o.water)}</td><td>${(TOP[o.n]||[]).map(x=>"• "+esc(x)).join("<br>")}</td><td>${esc(o.price)}</td></tr>`).join("");
+  $("cmp").innerHTML="<tr><th>Place</th><th>Location</th><th>Bedrooms</th><th>Sleeps</th><th>Water</th><th>Top things to do</th><th>Price</th></tr>"+OPTS.map(o=>`<tr><td><b>${esc(o.n)}</b>${o.res?`<br><span class="badge">Reserved</span><br><small class="mut">${esc(o.res)}</small>`:""}</td><td>${esc(o.loc)}</td><td>${esc(o.br)}</td><td>${esc(o.sl)}</td><td>${esc(o.water)}</td><td>${(TOP[o.n]||[]).map(x=>"• "+esc(x)).join("<br>")}</td><td>${esc(o.price)}</td></tr>`).join("");
   $("opts").innerHTML=OPTS.map(o=>`<div class="card opt"><img src="${esc(o.img)}" alt="" loading="lazy" onerror="this.style.display='none'"><div class="b">
-    <h3>${esc(o.n)}</h3><p class="loc">${esc(o.loc)}</p>
+    ${o.res?`<div class="resv"><span class="badge">Reservation made</span> ${esc(o.res)}</div>`:""}<h3>${esc(o.n)}</h3><p class="loc">${esc(o.loc)}</p>
     <div class="stats"><span><b>${esc(o.br)}</b></span><span><b>${esc(o.sl)}</b></span><span>${esc(o.rate)}</span></div>
     <p><b>Water &amp; swimming:</b> ${esc(o.water)}</p><p><b>Price:</b> ${esc(o.price)}</p>
     <h4>Highlights</h4><ul>${o.hi.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
